@@ -81,7 +81,10 @@ function formatDate(dateString) {
 
 function updateSummary() {
   /* BUG 1: only the first expense amount is counted in the total. */
-  const total = expenses.length ? Number(expenses[0].amount) : 0;
+  const total = expenses.reduce(
+    (sum, expense) => sum + Number(expense.amount),
+    0
+);
   totalSpent.textContent = formatCurrency(total);
   expenseCount.textContent = String(expenses.length);
 
